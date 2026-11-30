@@ -18,7 +18,9 @@ Handoff for a new Claude Code session working on the case. Read this first, then
 - **Nothing has been printed as a full case yet.** Everything so far was tested on small coupons (pieces of the real
   parts) that Paul prints and fills in a form for. Passed: material, body ends, cap push-fit, clips, seat, back cover,
   port block, carrier plate, glass ring, and the button tests on the real board (POWER pin, BOOT/RESET paperclip holes).
-- **Open right now:** only the battery and accelerometer measurements (D1, D2, D5, D6; not arrived) and the **speaker** decision
+- **Open right now:** the battery and accelerometer measurements (D1, D2, D5, D6; not arrived), test C6 (battery-only power-on),
+  the battery choice (first battery was defective; candidates: 906090 6000 mAh from X2 Robotics in Canada, or a 126090 8000 mAh;
+  both need an MX1.25 plug swapped on) and the **speaker** decision
   (needs the battery length). **All fit and button tests are finished.** The next big step is the first full-body print. See section 7.
 
 ## 2. How to work with Paul (read this; it saved a lot of rework)
@@ -83,6 +85,9 @@ still a placeholder). Placeholders also live in `ACC_*`, `BATT_*`.
 ## 6. Known risks
 
 - The POWER pin's grip band is settled on the test strip (3.10 mm) but not yet in a printed full body, which may hold it differently.
+- Battery-only power-on is unconfirmed (Paul read that USB 5 V may be needed to start). Waveshare says a short POWER press starts
+  it and the schematic has a battery-fed 5 V boost switched by POWER; test C6 checks it when the battery arrives. The cap keeps
+  both USB-C ports reachable either way.
 - Mic path is ~20 mm through the free strip and a cavity: needs a listening test on the real board before the design is frozen.
 - The pull slot position beside the battery is untested (the coupon has a test slot).
 - Nothing has been printed as a whole case: first full-body print is still ahead.

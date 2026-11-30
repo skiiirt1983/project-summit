@@ -165,6 +165,18 @@ TESTS = [
                     ("Does the pin (the one you chose in A4) come back when you let go, so POWER is not held down?", ["yes", "no, it stays down"]),
                     ("Can you switch the board back on through the pin?", ["yes, short press", "yes, needs a hard press", "no"]),
                     ("Does a paperclip click BOOT and RESET through the first two holes?", ["both", "only ___", "neither"])]),
+    dict(id="C6", title="Battery only: does POWER start the board?", pic="D-board.png", needs="battery",
+         why="You read that some boards need USB 5 V to start. Waveshare's page for this board says a short press of POWER turns it on, and the "
+             "schematic shows the battery feeding its own 5 V converter switched by the POWER button, so battery-only start should work. "
+             "A new battery's protection board, or a fully drained one, can need a few minutes on USB to wake up. This settles it.",
+         pieces=[], settings="Nothing to print.",
+         steps=["Check the battery's polarity against the + mark at the board's battery socket, then plug it in. No USB cable.",
+                "Short-press POWER. Watch the screen and the power light.",
+                "If nothing happens: plug in USB for 5 minutes, unplug it, and press POWER again.",
+                "With it running on battery, hold POWER for 2 seconds: it should switch off. Then short-press to switch it back on."],
+         questions=[("On battery alone, does a short POWER press start it?", ["yes, first time", "only after USB was plugged in once", "no"]),
+                    ("Does a 2-second hold switch it off, and a short press back on (battery only)?", ["yes", "no: ___"]),
+                    ("Is the battery's red wire on the + of the board socket with your plug?", ["yes", "no, I swapped the wires"])]),
     dict(id="D1", title="Battery thickness", pic="D-measure.png", needs="battery",
          why="The most important number. It sets how thick the front wall of the case is.",
          pieces=[], settings="",
@@ -223,6 +235,7 @@ TESTS = [t for t in TESTS if t["id"] not in FINISHED]
 
 # For Claude: what each answer changes. Kept out of the questions on purpose.
 FOR_CLAUDE = [
+    ("C6", "battery only", "no / only after USB -> note in CLAUDE.md and the user guide; the USB-C ports in the cap stay reachable, so no case change"),
     ("D1", "T", "BATT_T (drives FRONT_T)"),
     ("D2", "L, W", "BATT_L, BATT_W; decides the speaker (decisions.md)"),
     ("D5", "wires", "battery orientation, WIRE_NOTCH"),
@@ -355,7 +368,7 @@ INTRO = ("Only what is still open. Finished tests are not here (the record of th
 GROUP_NOTES = {
     "A": "Nothing left to print. The cap, clip, seat, back cover, glass ring and button pin tests are all finished.",
     "B": "Nothing left here. The seat test is finished, and the T1/T2/T3 material test was answered long ago (TPU for AMS, T1, no firm zone, 13 mm legs right).",
-    "C": "Nothing left. The plate, ports, labels and the button tests on the real board are all done.",
+    "C": "One test once the battery arrives: battery-only power-on. The plate, ports, labels and button tests are done.",
     "D": "Everything else is finished. These four wait for the battery and the accelerometer board to arrive. Calipers, in mm, one decimal.",
 }
 
